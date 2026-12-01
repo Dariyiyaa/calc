@@ -31,7 +31,14 @@ errorReturn ExecuteCode(struct Processor* proc)
                 execDIV(proc);
                 break;
             
-            case()
+            case(pcPUSHc):
+                execPushc(proc, proc -> code[proc -> pc++]); 
+                break;
+
+            case(pcPUSHr):
+                execPUSHr(proc, procc -> code[proc -> pc++]);
+                break;
+
         }
     }
 }

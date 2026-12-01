@@ -43,18 +43,33 @@ errorReturn execHLT(struct Processor* proc)
 
 
 
-errorReturn execPUSHc(struct Comand* cmdPUCHc, struct Processor* proc)
+errorReturn execPUSHc(struct Processor* proc, double value)
 {
-    StackPush(&proc -> stk, cmdPUCHc -> value);
+    StackPush(&proc -> stk, value);
 
     CREATE_RETURNING_VALUE(Success)
 }
 
 
-errorReturn execPUSHr(struct Comand* cmdPUCHc, struct Processor* proc)
+errorReturn execPUSHr(struct Processor* proc, int reg_id)
 {
+    double value = proc -> regs_code[reg_id];
 
+    StackPush(&proc -> stk, value);
+
+    CREATE_RETURNING_VALUE(Success)
+}
+
+errorReturn execPUSHm(struct Processor* proc, )
+{
+    //
 }
     
+errorReturn execPOPr(struct Processor* proc, double value)
+{
+    double  = 0;
+
+    StackPop()
+}
 
 

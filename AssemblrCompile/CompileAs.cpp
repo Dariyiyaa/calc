@@ -167,14 +167,8 @@ errorReturn CompileAsmblr(struct Compile* Comp)
 
                 case hshPOP:
                     Comp -> pc += 1;
-                    if (sscanf(value, "%d", &consta) == 1)
-                    {
-                        struct Comand POPc = {pcPOPc, "POP", 0, value, 2};
-
-                        PrintInFileCode(Comp, &POPc, value);
-                    }
                     
-                    else if(value[0] == '[')
+                    if(value[0] == '[')
                     {
                         char inside_value[MAXLINE] = {};
                         int j = 0;
@@ -247,6 +241,11 @@ errorReturn PrintInFileCode(struct Compile* Comp, struct Comand* cmd, char* valu
 
         if (sscanf(value, "%d", &val_num) == 1) 
         {
+            if(cmd -> code_command == pcPOPr || cmd -> code_command == pcPOPm)
+            {
+                CREATE_RETURNING_VALUE(ValueHasntMatched)
+            }
+            
             fwrite(&val_num, sizeof(int), 1, Comp -> output.ptr);
 
             cmd -> code_value = val_num;

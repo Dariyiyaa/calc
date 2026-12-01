@@ -1,8 +1,9 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include "header.h"
 #include "stack.h"
 
-#define CAPACITY 5
+#define INIT_CAPACITY 5
 
 int main(int argc, char* argv[])
 {
@@ -20,9 +21,9 @@ int main(int argc, char* argv[])
 
     ReadCode(&byte_code_file, &proc);
     
-    struct Stack_t stk = {};
+    struct Stack_t exec_code = {};
 
-    StackInit(&stk, CAPACITY);
+    StackInit(&exec_code, INIT_CAPACITY);
 
     ExecuteCode(&proc);
 }

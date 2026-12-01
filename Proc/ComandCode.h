@@ -12,7 +12,6 @@ enum ProcessorCommand
     pcPUSHr =   0b01000001,
     pcPUSHm =   0b10000001,
 
-    pcPOPc  =   0b00100010,
     pcPOPr  =   0b01000010,
     pcPOPm  =   0b10000010,
 
@@ -70,3 +69,8 @@ errorReturn execMUL(struct Processor* proc);
 errorReturn execDIV(struct Processor* proc);
 
 #endif
+
+
+
+
+
